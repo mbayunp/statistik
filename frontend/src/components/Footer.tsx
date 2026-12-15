@@ -48,6 +48,11 @@ const Footer: React.FC = () => {
                   Daftar Statistik Sektoral
                 </Link>
               </li>
+              <li>
+                <Link to="/riwayat-versi" className="hover:text-brand-primary transition-colors">
+                  Riwayat Versi & Pembaruan
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -80,9 +85,13 @@ const Footer: React.FC = () => {
           <div className="flex items-center gap-6">
             <p>Bidang Statistik Sektoral</p>
             {/* Penambahan Versi Aplikasi */}
-            <span className="bg-white/10 px-2 py-0.5 rounded text-[8px] tracking-widest text-brand-primary">
-              v1.5
-            </span>
+            <Link
+              to="/riwayat-versi"
+              className="bg-white/10 hover:bg-brand-primary/20 px-2.5 py-0.5 rounded text-[8px] tracking-widest text-brand-primary transition-colors"
+              title="Lihat Dokumentasi Versi"
+            >
+              v2.3.0
+            </Link>
           </div>
         </div>
       </div>

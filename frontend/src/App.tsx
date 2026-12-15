@@ -14,6 +14,7 @@ import PublicForm from './pages/PublicForm';
 import LinkRedirect from './pages/LinkRedirect';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import PublicMicrosite from './pages/PublicMicrosite';
+import Changelog from './pages/Changelog';
 
 import Dashboard from './pages/admin/Dashboard';
 import RekapanKegiatan from './pages/admin/RekapanKegiatan';
@@ -102,6 +103,7 @@ const App: React.FC = () => {
           <Route path="/form/:slug" element={<PublicForm />} />
           <Route path="/s/:code" element={<LinkRedirect />} />
           <Route path="/kebijakan-privasi" element={<PrivacyPolicy />} />
+          <Route path="/riwayat-versi" element={<Changelog />} />
         </Route>
 
         {/* === GRUP AUTH & PRESENSI MANDIRI === */}
