@@ -102,13 +102,13 @@ const Beranda: React.FC = () => {
     const fetchCountsAndPengaturan = async () => {
       try {
         const [resPengaturan, resCount] = await Promise.all([
-          axios.get(`${API_BASE_URL}/api/satudata/pengaturan`)
-            .catch(() => axios.get('/api-garut/api/pengaturan'))
-            .catch(() => axios.get('https://satudata-api.garutkab.go.id/api/pengaturan'))
+          axios.get('/api-garut/api/pengaturan', { timeout: 10000 })
+            .catch(() => axios.get(`${API_BASE_URL}/api/satudata/pengaturan`, { timeout: 10000 }))
+            .catch(() => axios.get('https://satudata-api.garutkab.go.id/api/pengaturan', { timeout: 10000 }))
             .catch(() => ({ data: null })),
-          axios.get(`${API_BASE_URL}/api/satudata/count`)
-            .catch(() => axios.get('/api-garut/api/count'))
-            .catch(() => axios.get('https://satudata-api.garutkab.go.id/api/count'))
+          axios.get('/api-garut/api/count', { timeout: 10000 })
+            .catch(() => axios.get(`${API_BASE_URL}/api/satudata/count`, { timeout: 10000 }))
+            .catch(() => axios.get('https://satudata-api.garutkab.go.id/api/count', { timeout: 10000 }))
             .catch(() => ({ data: null }))
         ]);
         

@@ -14,7 +14,7 @@ function fetchFromSatuData(path) {
             }
         };
 
-        https.get(url, options, (res) => {
+        const req = https.get(url, options, (res) => {
             let data = '';
             res.on('data', (chunk) => data += chunk);
             res.on('end', () => {
@@ -25,7 +25,11 @@ function fetchFromSatuData(path) {
                     resolve({ status: res.statusCode, data });
                 }
             });
-        }).on('error', (err) => {
+        });
+        req.setTimeout(10000, () => {
+            req.destroy(new Error('Request ke Satu Data API timeout (10s)'));
+        });
+        req.on('error', (err) => {
             reject(err);
         });
     });
