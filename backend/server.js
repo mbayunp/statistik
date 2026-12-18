@@ -36,7 +36,8 @@ const fs = require('fs');
 [
   path.join(__dirname, 'uploads'),
   path.join(__dirname, 'uploads/laporan'),
-  path.join(__dirname, 'uploads/absensi')
+  path.join(__dirname, 'uploads/absensi'),
+  path.join(__dirname, 'uploads/feedback')
 ].forEach(dir => {
   if (!fs.existsSync(dir)) {
     fs.mkdirSync(dir, { recursive: true });
@@ -66,6 +67,7 @@ const kalenderRoutes = require('./routes/kalenderRoutes');
 const satudataRoutes = require('./routes/satudataRoutes');
 const absensiRoutes = require('./routes/absensiRoutes');
 const micrositeRoutes = require('./routes/micrositeRoutes');
+const feedbackRoutes = require('./routes/feedbackRoutes');
 
 app.use('/api/berkas', BerkasRoutes);
 app.use('/api/kegiatan', kegiatanRoutes);
@@ -85,6 +87,7 @@ app.use('/api/kalender', kalenderRoutes);
 app.use('/api/satudata', satudataRoutes);
 app.use('/api/absensi', absensiRoutes);
 app.use('/api/microsites', micrositeRoutes);
+app.use('/api/feedback-garuda', feedbackRoutes);
 
 app.get('/', (req, res) => {
   res.json({

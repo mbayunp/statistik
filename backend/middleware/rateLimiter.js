@@ -58,5 +58,19 @@ const formViewLimiter = rateLimit({
     legacyHeaders: false,
 });
 
-module.exports = { authLimiter, publicFormLimiter, uploadLimiter, formViewLimiter };
+/**
+ * Feedback Limiter: Maksimal 5 kiriman per 10 menit per IP.
+ */
+const feedbackLimiter = rateLimit({
+    windowMs: 10 * 60 * 1000,
+    max: 5,
+    message: {
+        success: false,
+        message: "Terlalu banyak kiriman masukan. Mohon tunggu sekitar 10 menit sebelum mengirim lagi."
+    },
+    standardHeaders: true,
+    legacyHeaders: false,
+});
+
+module.exports = { authLimiter, publicFormLimiter, uploadLimiter, formViewLimiter, feedbackLimiter };
 
